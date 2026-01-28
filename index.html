@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Gogle</title>
+<link rel="icon" href="icon.png">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    /* ===== Верхняя панель кнопок ===== */
+    .top-buttons {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 100;
+    }
+
+    .btn {
+        width: 120px;
+        height: 80px;
+        background: #1a73e8;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn img {
+        width: 28px;
+        height: 28px;
+        margin-bottom: 5px;
+    }
+
+    .btn:hover {
+        background: #1558b0;
+        transform: scale(1.05);
+    }
+
+    /* ===== Логотип ===== */
+    .logo {
+        width: 300px;
+        margin-bottom: 40px;
+    }
+
+    /* ===== Поиск ===== */
+    .search-box {
+        display: flex;
+        align-items: center;
+        background: white;
+        border-radius: 30px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .search-box input {
+        width: 450px;
+        padding: 15px;
+        font-size: 20px;
+        border: none;
+        outline: none;
+        border-radius: 30px;
+    }
+
+    .search-box button {
+        padding: 15px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        background: #1a73e8;
+        color: white;
+        cursor: pointer;
+    }
+
+    .search-box button:hover {
+        background: #1558b0;
+    }
+</style>
+</head>
+<body>
+
+<!-- Кнопки справа -->
+<div class="top-buttons" id="buttons">
+    <a class="btn" href="https://mail.google.com" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/gmail.png">
+        Gmail
+    </a>
+    <a class="btn" href="https://www.google.com/maps" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/map.png">
+        Maps
+    </a>
+    <a class="btn" href="https://docs.google.com" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/document.png">
+        Docs
+    </a>
+    <a class="btn" href="https://docs.google.com/presentation" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/presentation.png">
+        Slides
+    </a>
+    <a class="btn" href="https://drive.google.com" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/google-drive.png">
+        Drive
+    </a>
+
+    <!-- Кнопка добавления -->
+    <div class="btn" onclick="addButton()">＋</div>
+</div>
+
+<!-- Логотип -->
+<img class="logo" src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png">
+
+<!-- Поиск -->
+<form class="search-box" action="https://www.google.com/search" method="get" target="_blank">
+    <input type="text" name="q" placeholder="Поиск в Google">
+    <button type="submit">Найти</button>
+</form>
+
+<!-- JS -->
+<script>
+/* Переливающийся фон */
+let hue = 0;
+setInterval(() => {
+    document.body.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
+    hue = (hue + 1) % 360;
+}, 20);
+
+/* Добавление новых кнопок */
+function addButton() {
+    let name = prompt("Название кнопки:");
+    let url = prompt("Ссылка:");
+    if (!name || !url) return;
+
+    let btn = document.createElement("a");
+    btn.className = "btn";
+    btn.href = url;
+    btn.target = "_blank";
+    btn.innerHTML = `<img src="https://img.icons8.com/ios-filled/50/ffffff/link.png">${name}`;
+
+    document.getElementById("buttons").insertBefore(btn, document.getElementById("buttons").lastElementChild);
+}
+</script>
+
+</body>
+</html>
+
